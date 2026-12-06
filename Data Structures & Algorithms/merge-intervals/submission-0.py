@@ -1,0 +1,14 @@
+class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+
+        intervals.sort(key=lambda x:x[0])
+        ans = [intervals[0]]
+
+        for i in range(len(intervals)):
+            #keep track of previous ending in output array
+            if ans[-1][1] >= intervals[i][0]: # update the end in the output array
+                ans[-1][1] = max(ans[-1][1],intervals[i][1])
+            else:
+                ans.append(intervals[i])
+            
+        return ans
